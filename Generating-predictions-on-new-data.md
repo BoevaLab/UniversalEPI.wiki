@@ -16,7 +16,7 @@ We need to do cross-cell-type normalization using the GM12878 cell line as the r
       ```
    where <cell_line1> and <cell_line2> are the names of your cell lines/conditions. 
 
-This will create the normalized bigwig files `../data/atac/raw/<cell_line1>_normalized.bw`, `../data/atac/raw/<cell_line2>_normalized.bw` and deduplicated peak files `../data/atac/raw/<cell_line1>_dedup.bed`, `../data/atac/raw/<cell_line2>_dedup.bed`.
+This will create the normalized bigwig files `data/atac/raw/<cell_line1>_normalized.bw`, `data/atac/raw/<cell_line2>_normalized.bw` and deduplicated peak files `data/atac/raw/<cell_line1>_dedup.bed`, `data/atac/raw/<cell_line2>_dedup.bed`.
 
 While the above example shows how to run the script when you have two cell lines, the script can be run for any number of cell lines.
 

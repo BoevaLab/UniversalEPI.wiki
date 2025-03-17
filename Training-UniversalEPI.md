@@ -29,7 +29,7 @@ This will create the normalized bigwig files `data/atac/raw/<cell_line1>_normali
 
 While the above example shows how to run the script when you have two cell lines, the script can be run for any number of cell lines.
 
-
+<br/>
 
 ### Hi-C Data Processing 
 
@@ -60,6 +60,8 @@ cd preprocessing/hic
    ```
    By default, this script normalizes all autosomes, assumes a Hi-C resolution of 5Kb, and uses `gm12878` as the reference cell line. These can be modified using appropriate flags.
 
+<br/>
+
 ### Dataset Creation
 
 Combine ATAC-seq and Hi-C to extract targets corresponding to ATAC peaks for each training cell line
@@ -72,7 +74,8 @@ The above script will run for all autosomes (chr1-22) by default. The Hi-C resol
 <br/>
 
 ## Step 2: Train Stage 1
-Setting training cell lines in [`./Stage1/configs/datamodule/validation/cross_cell.yaml`](https://github.com/BoevaLab/UniversalEPI/blob/main/Stage1/configs/datamodule/validation/cross-cell.yaml), Stage 1 model can be trained by
+1. Create a new config file for each training cell line or condition in `Stage1/`. See [`./Stage1/`](https://github.com/BoevaLab/UniversalEPI/tree/main/Stage1) for more details.
+2. Setting training cell lines in [`./Stage1/configs/datamodule/validation/cross_cell.yaml`](https://github.com/BoevaLab/UniversalEPI/blob/main/Stage1/configs/datamodule/validation/cross-cell.yaml), Stage 1 model can be trained by
 ```
 python ./Stage1/train.py
 ```
@@ -80,18 +83,17 @@ python ./Stage1/train.py
 <br/>
 
 ## Step 3: Extract Genomic Features from Stage 1
-1. Create a new config file for each training cell line or condition in `Stage1/`. See [`./Stage1/`](https://github.com/BoevaLab/UniversalEPI/tree/main/Stage1) for more details.
-2. Store the genomic inputs for each cell line <cell_line>
-   ```
-   python ./Stage1/store_inputs.py --cell_line <cell_line>
-   ```
-   This will store parquet files containing DNA-sequence, ATAC-seq, and mappability data at `data/stage1_outputs/predict_<cell_line>/`. By default, all chromosomes will be used. To use a subset of chromosomes, mention the chromosomes under "chromosome: predict:" in [`./Stage1/configs/datamodule/validation/cross_cell.yaml`](https://github.com/BoevaLab/UniversalEPI/blob/main/Stage1/configs/datamodule/validation/cross-cell.yaml)
+Store the genomic inputs for each cell line <cell_line>
+```
+python ./Stage1/store_inputs.py --cell_line <cell_line>
+```
+This will store parquet files containing DNA-sequence, ATAC-seq, and mappability data at `data/stage1_outputs/predict_<cell_line>/`. By default, all chromosomes will be used. To use a subset of chromosomes, mention the chromosomes under "chromosome: predict:" in [`./Stage1/configs/datamodule/validation/cross_cell.yaml`](https://github.com/BoevaLab/UniversalEPI/blob/main/Stage1/configs/datamodule/validation/cross-cell.yaml)
 
 <br/>
 
 ## Step 4: Train Stage 2
-- Ensure that genomic data (`./data/stage1_outputs/predict_{cell_line}`) and HiC paths (`./data/hic/`) in [`./Stage2/configs/configs.yaml`](https://github.com/BoevaLab/UniversalEPI/blob/main/Stage2/configs/configs.yaml) are correct. Then run
+- Ensure that genomic data (`./data/stage1_outputs/predict_{cell_line}`) and Hi-C paths (`./data/hic/`) in [`./Stage2/configs/configs.yaml`](https://github.com/BoevaLab/UniversalEPI/blob/main/Stage2/configs/configs.yaml) are correct. Then run
     ```
     python ./Stage2/main.py --config_dir ./Stage2/configs/configs.yaml --mode train
     ```
-  - If npz files are already generated using [`create_dataset.py`](https://github.com/BoevaLab/UniversalEPI/blob/main/Stage2/create_dataset.py) and [`merge_dataset.py`](https://github.com/BoevaLab/UniversalEPI/blob/main/Stage2/merge_dataset.py), the data paths can be specified in [`./Stage2/configs/configs.yaml`](https://github.com/BoevaLab/UniversalEPI/blob/main/Stage2/configs/configs.yaml).
+- If npz files are already generated using [`create_dataset.py`](https://github.com/BoevaLab/UniversalEPI/blob/main/Stage2/create_dataset.py) and [`merge_dataset.py`](https://github.com/BoevaLab/UniversalEPI/blob/main/Stage2/merge_dataset.py), the data paths can be specified in [`./Stage2/configs/configs.yaml`](https://github.com/BoevaLab/UniversalEPI/blob/main/Stage2/configs/configs.yaml).

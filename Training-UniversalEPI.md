@@ -83,10 +83,12 @@ python ./Stage1/train.py
 <br/>
 
 ## Step 3: Extract Genomic Features from Stage 1
-Store the genomic inputs for each cell line <cell_line>
-```
-python ./Stage1/store_inputs.py --cell_line <cell_line>
-```
+For each training cell line <cell_line>, 
+1. Ensure that <cell_line> is the prediction cell line in `Stage1/configs/datamodule/validation/cross-cell.yaml`
+2. Store the genomic inputs for each cell line <cell_line>
+  ```
+  python ./Stage1/store_inputs.py --cell_line <cell_line>
+  ```
 This will store parquet files containing DNA-sequence, ATAC-seq, and mappability data at `data/stage1_outputs/predict_<cell_line>/`. By default, all chromosomes will be used. To use a subset of chromosomes, mention the chromosomes under "chromosome: predict:" in [`./Stage1/configs/datamodule/validation/cross_cell.yaml`](https://github.com/BoevaLab/UniversalEPI/blob/main/Stage1/configs/datamodule/validation/cross-cell.yaml)
 
 <br/>

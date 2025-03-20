@@ -7,9 +7,6 @@ UniversalEPI is an attention-based deep ensemble designed to predict enhancer-pr
 Use the links below to get started:
 * [Requirements](https://github.com/BoevaLab/UniversalEPI/wiki/Requirements) 
 * [Generating predictions for your data](https://github.com/BoevaLab/UniversalEPI/wiki/Generating-predictions-on-new-data)
-* [Testing UniversalEPI on HepG2 data](https://github.com/BoevaLab/UniversalEPI/wiki/Testing-UniversalEPI-on-HepG2-data)
-* [Predicting differential interactions across conditions](https://github.com/BoevaLab/UniversalEPI/wiki/Differential-interactions-across-conditions)
-* [Training UniversalEPI](https://github.com/BoevaLab/UniversalEPI/wiki/Training-UniversalEPI)
 * [Citing UniversalEPI](https://github.com/BoevaLab/UniversalEPI/wiki/Citation)
 
 

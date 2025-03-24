@@ -52,11 +52,11 @@ cd preprocessing/hic
   The output pairwise interaction files (one per chromosome) will be stored in `../../data/hic/k562/raw_iced/`. Each file will be tab-separated and have three columns: pos1, pos2, and hic_score.
 
 3. Cross-cell-type normalization
-   - Ensure that the GM12878 raw_iced files are placed in `../data/hic/gm12878/raw_iced`. These will be used as the reference for normalization.
+   - Ensure that the GM12878 raw_iced files are placed in `../../data/hic/gm12878/raw_iced`. These will be used as the reference for normalization.
    - Ensure that for all the cell lines of interest, pairwise interaction files for each chromosome are placed in `../../data/hic/<cell_line>/raw_iced/chr<chrom_number>_raw.bed`
    - Apply normalization
    ```
-   python normalize_hic.py --cell_lines <cell_line> --data_dir ../data/hic
+   python normalize_hic.py --cell_lines <cell_line> --data_dir ../../data/hic
    ```
    By default, this script normalizes all autosomes, assumes a Hi-C resolution of 5Kb, and uses `gm12878` as the reference cell line. These can be modified using appropriate flags.
 

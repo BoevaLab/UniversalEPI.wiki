@@ -47,4 +47,4 @@ While the above example shows how to run the script when you have two cell lines
     - pos2 (position of ATAC-seq peak 2)
     - predictions (log Hi-C between peaks 1 and 2)
     - variance (aleatoric uncertainty associated with the prediction)
-2. To obtain epistemic uncertainty, repeat Step 2 for each of the ten model checkpoints and take variance in predictions across the runs (as described in the tutorial here). 
+2. To obtain epistemic uncertainty, repeat Step 2 for each of the ten model checkpoints and take variance in predictions across the runs (as described in [`./Stage2/plot_scores.ipynb`](https://github.com/BoevaLab/UniversalEPI/blob/main/Stage2/plot_scores.ipynb)). 
